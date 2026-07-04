@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User Agent v1</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f5f7fb;
+        color: #172033;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      main {
+        width: min(560px, calc(100vw - 32px));
+        padding: 32px;
+        border: 1px solid #d9e0ef;
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: 0 18px 48px rgb(23 32 51 / 10%);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        line-height: 1.15;
+      }
+
+      .version {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        margin-bottom: 24px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: #e8f1ff;
+        color: #075bb5;
+        font-weight: 700;
+      }
+
+      dl {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 14px 18px;
+        margin: 0;
+      }
+
+      dt {
+        color: #5d6b82;
+        font-weight: 700;
+      }
+
+      dd {
+        min-width: 0;
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          background: #111827;
+          color: #f8fafc;
+        }
+
+        main {
+          border-color: #334155;
+          background: #1f2937;
+          box-shadow: 0 18px 48px rgb(0 0 0 / 25%);
+        }
+
+        .version {
+          background: #19375f;
+          color: #9dccff;
+        }
+
+        dt {
+          color: #b6c2d2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>User Agent</h1>
+      <div class="version">Version: v1</div>
+      <dl>
+        <dt>Name</dt>
+        <dd id="agent-name">Detecting...</dd>
+        <dt>Browser Version</dt>
+        <dd id="agent-version">Detecting...</dd>
+        <dt>Full User Agent</dt>
+        <dd id="agent-full">Detecting...</dd>
+      </dl>
+    </main>
+
+    <script>
+      function getUserAgentDetails(userAgent) {
+        const browserRules = [
+          ["Microsoft Edge", /Edg\/([\d.]+)/],
+          ["Opera", /OPR\/([\d.]+)/],
+          ["Chrome", /Chrome\/([\d.]+)/],
+          ["Firefox", /Firefox\/([\d.]+)/],
+          ["Safari", /Version\/([\d.]+).*Safari/]
+        ];
+
+        for (const [name, pattern] of browserRules) {
+          const match = userAgent.match(pattern);
+          if (match) {
+            return { name, version: match[1] };
+          }
+        }
+
+        return { name: "Unknown Browser", version: "Unknown" };
+      }
+
+      const details = getUserAgentDetails(navigator.userAgent);
+      document.getElementById("agent-name").textContent = details.name;
+      document.getElementById("agent-version").textContent = details.version;
+      document.getElementById("agent-full").textContent = navigator.userAgent;
+    </script>
+  </body>
+</html>

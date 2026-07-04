@@ -1,0 +1,29 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: web-frontend
+spec:
+  hosts:
+    - "*"
+  gateways:
+    - gateway
+
+  http:
+  - match:
+    - headers:
+        user-agent:
+          regex: ".*Edg.*"
+
+    route:
+    - destination:
+        host: webapp.default.svc.cluster.local
+        subset: v2
+        port:
+          number: 80
+
+  - route:
+    - destination:
+        host: webapp.default.svc.cluster.local
+        subset: v1
+        port:
+          number: 80
