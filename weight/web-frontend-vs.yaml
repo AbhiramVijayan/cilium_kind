@@ -24,6 +24,31 @@ spec:
   - route:
     - destination:
         host: webapp.default.svc.cluster.local
-        subset: v1
+        subset: v2
         port:
           number: 80
+
+# apiVersion: networking.istio.io/v1beta1
+# kind: VirtualService
+# metadata:
+#   name: web-frontend
+# spec:
+#   hosts:
+#     - "*"
+#   gateways:
+#     - gateway
+
+#   http:
+#     - match:
+#         - uri:
+#             prefix: /new
+
+#       redirect:
+#         uri: /
+
+#     - route:
+#         - destination:
+#             host: webapp.default.svc.cluster.local
+#             subset: v1
+#             port:
+#               number: 80
