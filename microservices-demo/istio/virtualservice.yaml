@@ -1,0 +1,26 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+
+metadata:
+  name: frontend
+  namespace: demo
+
+spec:
+
+  gateways:
+  - demo-gateway
+
+  hosts:
+    - frontend.demo.local
+
+  http:
+
+  - match:
+    - uri:
+        prefix: /
+
+    route:
+    - destination:
+        host: frontend
+        port:
+          number: 80
