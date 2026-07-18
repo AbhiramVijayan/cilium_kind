@@ -1,0 +1,48 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+
+metadata:
+  name: demo-routing
+  namespace: demo
+
+spec:
+  hosts:
+    - example.com
+
+  gateways:
+    - demo-gateway
+
+  http:
+    # API TWO
+    - match:
+        - uri:
+            prefix: /api2
+      rewrite:
+        uri: /
+      route:
+        - destination:
+            host: api-two
+            subset: v1
+            port:
+              number: 80
+
+    # API ONE
+    - match:
+        - uri:
+            prefix: /api1
+      rewrite:
+        uri: /
+      route:
+        - destination:
+            host: api-one
+            subset: v1
+            port:
+              number: 80
+
+    # Default Route
+    - route:
+        - destination:
+            host: api-one
+            subset: v1
+            port:
+              number: 80
